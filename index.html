@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shahin!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. The Flashy Pink Background --- */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(-45deg, #ff9a9e, #fecfef, #feada6, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. The Main Glass Card --- */
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.5);
+            transform: translateY(0);
+            transition: transform 0.3s;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* --- 3. The Photo/Icon Area --- */
+        .icon-area {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+
+        /* --- 4. Typography --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0080, 0 0 20px #ff0080;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        p {
+            color: #fff;
+            font-size: 1.3rem;
+            margin: 20px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            min-height: 80px; /* Keeps card stable */
+        }
+
+        /* --- 5. The Magic Button --- */
+        .btn {
+            background: #fff;
+            color: #ff1493;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #ff1493;
+            color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff69b4;
+        }
+
+        /* --- 6. Floating Elements (Hearts/Stars/Balloons) --- */
+        .floater {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hidden Class for switching content */
+        .hidden { display: none; }
+        
+        .fade-in {
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <!-- Changing Icon -->
+        <div class="icon-area" id="main-icon">🎂</div>
+        
+        <!-- Changing Title -->
+        <h1 id="main-title">Happy Birthday Shahin!</h1>
+        
+        <!-- Changing Message -->
+        <p id="main-text">Today is a special day for a special girl. Are you ready for your surprises?</p>
+        
+        <!-- The Button -->
+        <button class="btn" id="action-btn" onclick="nextSurprise()">Open Surprise 1 🎁</button>
+    </div>
+
+    <!-- Background Music (Optional) -->
+    <!-- Put a file named 'song.mp3' in the folder to make it work -->
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let step = 0;
+        const audio = document.getElementById('bg-music');
+        const icon = document.getElementById('main-icon');
+        const title = document.getElementById('main-title');
+        const text = document.getElementById('main-text');
+        const btn = document.getElementById('action-btn');
+        const card = document.getElementById('main-card');
+
+        function nextSurprise() {
+            // Attempt to play music on first click
+            if (step === 0) {
+                try { audio.play(); } catch(e) { console.log("Audio waiting"); }
+            }
+
+            // Remove fade animation to reset it
+            card.classList.remove("fade-in");
+            void card.offsetWidth; // trigger reflow
+            card.classList.add("fade-in");
+
+            step++;
+
+            if (step === 1) {
+                // --- STEP 1: COMPLIMENT ---
+                icon.innerHTML = "👸🏻";
+                title.innerHTML = "The Most Beautiful Girl";
+                text.innerHTML = "Shahin, you are beautiful inside and out. Never let anyone dim your shine!";
+                btn.innerHTML = "See Next Wish ✨";
+                startFloating("💖"); // Hearts
+            } 
+            else if (step === 2) {
+                // --- STEP 2: DUA & GOALS ---
+                icon.innerHTML = "🤲";
+                title.innerHTML = "Live Free & Fly High";
+                text.innerHTML = "I make Dua that you achieve every single goal. May you live free, happy, and protected always.";
+                btn.innerHTML = "Final Surprise 🎉";
+                startFloating("⭐"); // Stars
+            } 
+            else if (step === 3) {
+                // --- STEP 3: GOOD LUCK PARTY ---
+                icon.innerHTML = "🦋";
+                title.innerHTML = "Good Luck Shahin!";
+                text.innerHTML = "Go conquer the world! We are cheering for you. Have the best birthday ever!";
+                btn.innerHTML = "Play Again 🔄";
+                startFloating("🎈"); // Balloons
+                launchConfetti(); // Colorful Confetti
+            } 
+            else {
+                // Reset
+                step = 0;
+                location.reload();
+            }
+        }
+
+        // --- Animation Logic ---
+
+        function startFloating(emoji) {
+            // Create 30 floating emojis instantly
+            for(let i=0; i<30; i++) {
+                createFloater(emoji);
+            }
+        }
+
+        function createFloater(emoji) {
+            const floater = document.createElement('div');
+            floater.classList.add('floater');
+            floater.innerText = emoji;
+            
+            // Randomize styling
+            floater.style.left = Math.random() * 100 + "vw";
+            floater.style.fontSize = (Math.random() * 30 + 20) + "px";
+            floater.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            
+            document.body.appendChild(floater);
+
+            // Remove after animation
+            setTimeout(() => { floater.remove(); }, 5000);
+        }
+
+        function launchConfetti() {
+            const colors = ['#ff0', '#f0f', '#0ff', '#ff1493', '#fff'];
+            setInterval(() => {
+                const conf = document.createElement('div');
+                conf.classList.add('floater');
+                conf.style.width = '10px';
+                conf.style.height = '10px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = Math.random() * 100 + "vw";
+                conf.style.animationDuration = (Math.random() * 2 + 1) + "s";
+                document.body.appendChild(conf);
+                setTimeout(() => { conf.remove(); }, 3000);
+            }, 50);
+        }
+    </script>
+</body>
+</html>
